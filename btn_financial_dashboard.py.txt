@@ -1,0 +1,327 @@
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from datetime import datetime
+
+# Konfigurasi halaman
+st.set_page_config(
+    page_title="BTN Financial Intelligence",
+    page_icon="🏦",
+    layout="wide"
+)
+
+# CSS Custom untuk styling profesional
+st.markdown("""
+<style>
+    .main-header {
+        font-size: 2.5rem;
+        color: #1f77b4;
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: bold;
+    }
+    .metric-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 1.5rem;
+        border-radius: 15px;
+        color: white;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .metric-value {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+    .metric-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    .alert-warning {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 10px;
+        padding: 1rem;
+        margin: 0.5rem 0;
+        border-left: 5px solid #ffc107;
+    }
+    .alert-success {
+        background-color: #d1edff;
+        border: 1px solid #b3d9ff;
+        border-radius: 10px;
+        padding: 1rem;
+        margin: 0.5rem 0;
+        border-left: 5px solid #007bff;
+    }
+    .section-header {
+        border-bottom: 2px solid #1f77b4;
+        padding-bottom: 0.5rem;
+        margin: 2rem 0 1rem 0;
+        color: #1f77b4;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+def main():
+    # Header utama
+    st.markdown('<div class="main-header">🏦 BTN FINANCIAL INTELLIGENCE PLATFORM</div>', unsafe_allow_html=True)
+    
+    # Timestamp update
+    current_time = datetime.now().strftime("%d %B %Y %H:%M")
+    st.caption(f"🔄 Last Updated: {current_time} | Auto-refresh: Every 15 minutes")
+    
+    # ==================== METRICS ROW ====================
+    st.markdown('<div class="section-header">📊 REAL-TIME FINANCIAL SNAPSHOT</div>', unsafe_allow_html=True)
+    
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-label">TOTAL ASET</div>
+            <div class="metric-value">Rp469,61 T</div>
+            <div>↗ 7.03% vs 2023</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-label">LABA BERSIH</div>
+            <div class="metric-value">Rp3,01 T</div>
+            <div>↘ 14.10% vs 2023</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-label">CAPITAL RATIO (CAR)</div>
+            <div class="metric-value">18.50%</div>
+            <div>✅ Above Requirement</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col4:
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-label">NPL RATIO</div>
+            <div class="metric-value">3.16%</div>
+            <div>⚠️ Requires Monitoring</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # ==================== FINANCIAL TRENDS ====================
+    st.markdown('<div class="section-header">📈 FINANCIAL TRENDS ANALYSIS</div>', unsafe_allow_html=True)
+    
+    # Data untuk chart
+    months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
+              'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    
+    # Data contoh 2024
+    assets_2024 = [430, 435, 445, 450, 455, 460, 462, 465, 467, 468, 469, 470]
+    profits_2024 = [3.2, 3.1, 3.0, 2.9, 2.8, 2.7, 2.6, 2.5, 2.4, 2.3, 2.2, 3.0]
+    
+    # Buat chart
+    fig = go.Figure()
+    
+    # Aset trend
+    fig.add_trace(go.Scatter(
+        x=months, 
+        y=assets_2024,
+        mode='lines+markers',
+        name='Total Aset (T)',
+        line=dict(color='#1f77b4', width=4),
+        marker=dict(size=8)
+    ))
+    
+    # Laba trend (secondary axis)
+    fig.add_trace(go.Scatter(
+        x=months,
+        y=profits_2024,
+        mode='lines+markers',
+        name='Laba Bersih (T)',
+        line=dict(color='#ff7f0e', width=4, dash='dot'),
+        marker=dict(size=8),
+        yaxis='y2'
+    ))
+    
+    fig.update_layout(
+        height=400,
+        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(0,0,0,0)',
+        yaxis=dict(
+            title='Total Aset (Rp Triliun)',
+            gridcolor='lightgray'
+        ),
+        yaxis2=dict(
+            title='Laba Bersih (Rp Triliun)',
+            overlaying='y',
+            side='right',
+            gridcolor='lightgray'
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1
+        )
+    )
+    
+    st.plotly_chart(fig, use_container_width=True)
+    
+    # ==================== QUICK ACTIONS & REPORTS ====================
+    col5, col6 = st.columns(2)
+    
+    with col5:
+        st.markdown('<div class="section-header">⚡ QUICK ACTIONS</div>', unsafe_allow_html=True)
+        
+        # Action buttons
+        if st.button("📄 Generate Financial Report", use_container_width=True):
+            st.success("Financial report generation started! Estimated time: 2 minutes")
+            
+        if st.button("🎤 Auto PowerPoint Deck", use_container_width=True):
+            st.success("PowerPoint presentation is being created...")
+            
+        if st.button("📊 Custom Analysis", use_container_width=True):
+            st.info("Custom analysis module launched in new tab")
+            
+        if st.button("⚙️ System Configuration", use_container_width=True):
+            st.info("Opening system configuration panel")
+    
+    with col6:
+        st.markdown('<div class="section-header">📋 RECENT AUTOMATED REPORTS</div>', unsafe_allow_html=True)
+        
+        # Recent reports timeline
+        st.markdown("""
+        <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px;">
+            <div>🕐 <strong>08:00</strong> - Daily Financial Statements Generated</div>
+            <div>🕐 <strong>07:30</strong> - Data Validation Checks Passed</div>
+            <div>🕐 <strong>06:15</strong> - ETL Process Completed</div>
+            <div>🕐 <strong>00:00</strong> - Nightly Data Sync Finished</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # ==================== ALERTS & NOTIFICATIONS ====================
+    st.markdown('<div class="section-header">🔔 ALERTS & NOTIFICATIONS</div>', unsafe_allow_html=True)
+    
+    col7, col8, col9 = st.columns(3)
+    
+    with col7:
+        st.markdown("""
+        <div class="alert-warning">
+            <strong>⚠️ NPL Alert</strong><br>
+            NPL increased by 0.15% from last month
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col8:
+        st.markdown("""
+        <div class="alert-success">
+            <strong>✅ OJK Report</strong><br>
+            Monthly report auto-submitted successfully
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col9:
+        st.markdown("""
+        <div class="alert-success">
+            <strong>🔄 System Status</strong><br>
+            All systems connected and syncing
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # ==================== BALANCE SHEET TABLE ====================
+    st.markdown('<div class="section-header">📑 AUTOMATED BALANCE SHEET</div>', unsafe_allow_html=True)
+    
+    # Data balance sheet
+    balance_data = {
+        'Komponen': [
+            'Kas & Setara Kas', 
+            'Giro pada BI & Bank Lain', 
+            'Efek & Obligasi',
+            'Kredit yang Diberikan',
+            'Pembiayaan Syariah',
+            'Aset Tetap & Lainnya',
+            '🚀 TOTAL ASET'
+        ],
+        '2024 (Rp Miliar)': [
+            '35.458',
+            '33.381', 
+            '67.314',
+            '302.352',
+            '42.564',
+            '21.927',
+            '469.614'
+        ],
+        '2023 (Rp Miliar)': [
+            '53.038',
+            '21.507',
+            '76.481', 
+            '282.392',
+            '35.714',
+            '19.125',
+            '438.750'
+        ],
+        'Pertumbuhan': [
+            '-33.1%',
+            '+55.2%',
+            '-12.0%', 
+            '+7.1%',
+            '+19.2%',
+            '+14.7%',
+            '+7.0%'
+        ]
+    }
+    
+    df = pd.DataFrame(balance_data)
+    
+    # Style the dataframe
+    def color_growth(val):
+        if val.startswith('+'):
+            return 'color: green; font-weight: bold;'
+        elif val.startswith('-'):
+            return 'color: red; font-weight: bold;'
+        else:
+            return ''
+    
+    styled_df = df.style.applymap(color_growth, subset=['Pertumbuhan'])
+    
+    st.dataframe(
+        styled_df,
+        use_container_width=True,
+        hide_index=True
+    )
+    
+    # ==================== SYSTEM STATUS ====================
+    st.markdown('<div class="section-header">🖥 REAL-TIME SYSTEM STATUS</div>', unsafe_allow_html=True)
+    
+    status_cols = st.columns(6)
+    
+    systems = [
+        ("Core Banking", "✅ Connected", "success"),
+        ("Loan Management", "✅ Connected", "success"), 
+        ("Treasury System", "✅ Connected", "success"),
+        ("Syariah Banking", "✅ Connected", "success"),
+        ("Data Warehouse", "🔄 Syncing", "info"),
+        ("Reporting Engine", "✅ Active", "success")
+    ]
+    
+    for i, (system, status, color) in enumerate(systems):
+        with status_cols[i]:
+            if color == "success":
+                st.success(f"**{system}**\n{status}")
+            else:
+                st.info(f"**{system}**\n{status}")
+    
+    # ==================== FOOTER ====================
+    st.markdown("---")
+    st.markdown(
+        "**BTN Financial Intelligence Platform** | "
+        "Automated Reporting System | "
+        "© 2024 PT Bank Tabungan Negara (Persero) Tbk"
+    )
+
+if __name__ == "__main__":
+    main()
